@@ -6,7 +6,7 @@ on:
     paths:
       - "lists/**"
       - "build_index.py"
-      - ".github/workflows/build-index.yml"
+      - ".github/workflows/build_pages.yml"
   workflow_dispatch:
 
 permissions:
@@ -33,7 +33,8 @@ jobs:
           OWNER=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
           REPO="${{ github.event.repository.name }}"
           mkdir -p site
-          python build_index.py lists --out-dir site --base-url "https://${OWNER}.github.io/${REPO}/"
+          cp -r lists site/lists
+          python build_index.py site/lists --out-dir site --base-url "https://${OWNER}.github.io/${REPO}/"
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
